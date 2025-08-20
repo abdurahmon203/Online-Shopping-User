@@ -1,33 +1,48 @@
 import { Link, Outlet } from "react-router-dom";
-import logo from "./logoin.svg";
+import logo22 from "./logo22.svg";
 import { Input } from "antd";
-import { useState } from "react";
+import useDarkSide from "../pages/useDarkMode";
+import Footer from "../pages/Footer";
 const { Search } = Input;
 
 const Layout = () => {
-  const [darkMode, setDarkMode] = useState(false);
+  const [theme, toggleTheme] = useDarkSide();
   return (
-    <div className="min-h-screen flex flex-col">
-      <header className="bg-white shadow-md sticky top-0 z-50">
+    <div
+      className={`min-h-screen flex flex-col ${
+        theme === "dark"
+          ? "bg-gray-900 text-gray-100"
+          : "bg-gray-100 text-gray-800"
+      }`}
+    >
+      <header
+        className={`shadow-md sticky top-0 z-50 ${
+          theme === "dark"
+            ? "bg-gray-900 text-gray-100"
+            : "bg-gray-100 text-gray-800"
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-8">
-            <img src={logo} alt="Internet Magazin" className="h-10 w-auto" />
+            <img src={logo22} alt="Internet Magazin" className="dark:invert h-10 w-auto" />
 
-            <nav className="hidden md:flex gap-6 font-medium text-gray-600">
+            <nav className="hidden md:flex gap-6 font-medium">
               <Link to="/">
-                <p className="hover:text-blue-600 border-b-[1.3px] cursor-pointer">
-                  Home
-                </p>
+                <p className="hover:text-blue-600 cursor-pointer">Home</p>
               </Link>
               <Link>
                 <p className="hover:text-blue-600 cursor-pointer">Contact</p>
               </Link>
-              <p className="hover:text-blue-600 cursor-pointer">About</p>
-              <p className="hover:text-blue-600 cursor-pointer">Sign Up</p>
+              <Link to="/about">
+                <p className="hover:text-blue-600 cursor-pointer">About</p>
+              </Link>
+              <Link to="/signup">
+                <p className="hover:text-blue-600 cursor-pointer">Sign Up</p>
+              </Link>
             </nav>
           </div>
 
-          <div className="flex items-center w-[405px] gap-4">
+          <div className="flex items-center w-[447px] gap-4">
             <Search
               placeholder="What are you looking for?"
               onSearch={null}
@@ -35,14 +50,14 @@ const Layout = () => {
               enterButton
               className="w-64"
             />
-            <button className="p-2 rounded-full hover:bg-gray-100 transition">
+            <button className="p-2 rounded-full transition">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
                 strokeWidth={1.5}
                 stroke="currentColor"
-                className="w-6 h-6 text-gray-700"
+                className="w-6 h-6"
               >
                 <path
                   strokeLinecap="round"
@@ -53,15 +68,19 @@ const Layout = () => {
                   9-12Z"
                 />
               </svg>
+              <span className="absolute top-3.5 right-44 bg-red-500 text-white text-xs px-1.5 rounded-full">
+                0
+              </span>
             </button>
-            <button className="p-2 rounded-full hover:bg-gray-100 transition relative">
+            
+            <button className="p-2 rounded-full transition relative">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
                 strokeWidth={1.5}
                 stroke="currentColor"
-                className="w-6 h-6 text-gray-700"
+                className="w-6 h-6"
               >
                 <path
                   strokeLinecap="round"
@@ -82,7 +101,7 @@ const Layout = () => {
                 0
               </span>
             </button>
-            <button className="p-2 rounded-full hover:bg-gray-100 transition">
+            <button className="p-2 rounded-full transition">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
@@ -99,10 +118,12 @@ const Layout = () => {
               </svg>
             </button>
             <button
-              onClick={() => setDarkMode(!darkMode)}
-              className="p-2 ml-[-10px] rounded-full hover:bg-gray-100 transition"
+              onClick={() => {
+                toggleTheme();
+              }}
+              className="p-2 ml-[-10px] rounded-full transition"
             >
-              {darkMode ? (
+              {theme == "light" ? (
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
@@ -138,9 +159,18 @@ const Layout = () => {
         </div>
       </header>
 
-      <main className="flex-1 bg-gray-50 p-6">
+      <main
+        className={`flex-1 bg-gray-50 p-6 ${
+          theme === "dark"
+            ? "bg-gray-900 text-gray-100"
+            : "bg-gray-100 text-black"
+        }`}
+      >
         <Outlet />
       </main>
+      <footer>
+        <Footer />
+      </footer>
     </div>
   );
 };

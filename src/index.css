@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @theme {
   --breakpoint-sm: 640px;
-  --breakpoint-md: 1280px;
+  --breakpoint-md: 1000px;
 }
+@custom-variant dark (&:where(.dark, .dark *));
